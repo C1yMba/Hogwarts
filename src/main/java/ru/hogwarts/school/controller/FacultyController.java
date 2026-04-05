@@ -65,6 +65,18 @@ public class FacultyController {
         return ResponseEntity.ok(Collections.emptyList());
     }
 
+    @GetMapping("/longest-length")
+    public ResponseEntity<String> getLongestFaculty() {
+        Optional<String> facultyName = facultyService.getTheLongestFacultyName();
+        return facultyName.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/sum")
+    public int getSum() {
+        int n = 1_000_000;
+        return n * (n + 1) / 2;
+    }
+
     @GetMapping("/student/{faculty_id}")
     public ResponseEntity<Collection<Student>> getStudentFaculty(@PathVariable("faculty_id") Long facultyId) {
         Optional<Collection<Student>> students = facultyService.findStudentsByFacultyId(facultyId);
