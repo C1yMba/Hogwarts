@@ -98,6 +98,16 @@ public class StudentController {
         return ResponseEntity.ok(studentService.findStudentNamesStartsWithA());
     }
 
+    @GetMapping("/print-parallel")
+    public void findStudentNamesParallel() {
+        studentService.findStudentNames();
+    }
+
+    @GetMapping("/print-synchronized")
+    public void findStudentNamesSynchronized() {
+        studentService.findStudentNamesSync();
+    }
+
     @GetMapping("/average-age-stream")
     public ResponseEntity<Double> findStudentsAverageAgeStream() {
         return ResponseEntity.ok(studentService.findStudentsAverageAge());

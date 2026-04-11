@@ -195,6 +195,52 @@ public class StudentServiceImpl implements StudentService {
                 .toList();
     }
 
+    @Override
+    public void findStudentNames() {
+        List<String> studentNames = studentsRepository.findStudentNames();
+        if(studentNames != null && studentNames.size() >= 6) {
+            printStudentName(studentNames.get(0));
+            printStudentName(studentNames.get(1));
+            new Thread(() ->
+            {
+                logger.info("First thread start");
+                printStudentName(studentNames.get(2));
+                printStudentName(studentNames.get(3));
+                logger.info("First thread end");
+            }).start();
+            new Thread(() ->
+            {
+                logger.info("Second thread start");
+                printStudentName(studentNames.get(4));
+                printStudentName(studentNames.get(5));
+                logger.info("Second thread end");
+            }).start();
+        }
+    }
+
+    @Override
+    public void findStudentNamesSync() {
+        List<String> studentNames = studentsRepository.findStudentNames();
+        if(studentNames != null && studentNames.size() >= 6) {
+            printStudentNamesSync(studentNames.get(0));
+            printStudentNamesSync(studentNames.get(1));
+            new Thread(() ->
+            {
+                logger.info("First thread start");
+                printStudentNamesSync(studentNames.get(2));
+                printStudentNamesSync(studentNames.get(3));
+                logger.info("First thread end");
+            }).start();
+            new Thread(() ->
+            {
+                logger.info("Second thread start");
+                printStudentNamesSync(studentNames.get(4));
+                printStudentNamesSync(studentNames.get(5));
+                logger.info("Second thread end");
+            }).start();
+        }
+    }
+
 
     @Override
     public Collection<Student> findByAgeBetweenValues(int minAge, int maxAge) {
@@ -204,5 +250,13 @@ public class StudentServiceImpl implements StudentService {
         logger.info("Found {} students between ages {} and {}", result.size(), minAge, maxAge);
 
         return result;
+    }
+
+    private void printStudentName(String name){
+        System.out.println("student name " + name);
+    }
+
+    private synchronized void printStudentNamesSync(String name){
+        System.out.println("student name " + name);
     }
 }
