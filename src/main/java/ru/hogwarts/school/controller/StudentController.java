@@ -93,4 +93,14 @@ public class StudentController {
         return faculty.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/student-names")
+    public ResponseEntity<Collection<String>> findStudentNames() {
+        return ResponseEntity.ok(studentService.findStudentNamesStartsWithA());
+    }
+
+    @GetMapping("/average-age-stream")
+    public ResponseEntity<Double> findStudentsAverageAgeStream() {
+        return ResponseEntity.ok(studentService.findStudentsAverageAge());
+    }
+
 }

@@ -12,6 +12,7 @@ import ru.hogwarts.school.repository.FacultyRepository;
 import ru.hogwarts.school.repository.StudentsRepository;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -164,6 +165,15 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
+    public Double findStudentsAverageAgeUsingStream() {
+        List<Student> allStudents = studentsRepository.findAll();
+        return allStudents.stream()
+                .mapToInt(Student::getAge)
+                .average()
+                .orElse(0);
+    }
+
+    @Override
     public Collection<Student> findLastFiveStudents() {
         logger.debug("Fetching last 5 students");
 
@@ -172,6 +182,19 @@ public class StudentServiceImpl implements StudentService {
 
         return result;
     }
+
+    @Override
+    public Collection<String> findStudentNamesStartsWithA() {
+        List<Student> allStudents = studentsRepository.findAll();
+
+        return allStudents.stream()
+                .map(Student::getName)
+                .map(String::toUpperCase)
+                .filter(name -> name.startsWith("A"))
+                .sorted()
+                .toList();
+    }
+
 
     @Override
     public Collection<Student> findByAgeBetweenValues(int minAge, int maxAge) {

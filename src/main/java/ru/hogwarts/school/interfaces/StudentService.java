@@ -27,5 +27,9 @@ public interface StudentService {
 
     Double findStudentsAverageAge();
 
+    Double findStudentsAverageAgeUsingStream();
+
     Collection<Student> findLastFiveStudents();
+
+    Collection<String> findStudentNamesStartsWithA();
 }

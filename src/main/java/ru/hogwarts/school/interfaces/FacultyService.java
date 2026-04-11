@@ -22,4 +22,6 @@ public interface FacultyService {
     Collection<Faculty> findByNameOrColorIgnoreCase(String value);
 
     Optional<Collection<Student>> findStudentsByFacultyId(Long facultyId);
+
+    Optional<String> getTheLongestFacultyName();
 }
