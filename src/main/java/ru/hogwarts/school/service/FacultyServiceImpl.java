@@ -9,6 +9,8 @@ import ru.hogwarts.school.model.dto.FacultyDto;
 import ru.hogwarts.school.repository.FacultyRepository;
 
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -68,5 +70,14 @@ public class FacultyServiceImpl implements FacultyService {
     @Override
     public Optional<Collection<Student>> findStudentsByFacultyId(Long facultyId) {
         return facultyRepository.findById(facultyId).map(Faculty::getStudents);
+    }
+
+    @Override
+    public Optional<String> getTheLongestFacultyName() {
+        List<Faculty> allFaculties = facultyRepository.findAll();
+        // can be used parallel but I think it is not necessary
+        return allFaculties.stream()
+                .map(Faculty::getName)
+                .max(Comparator.comparingInt(String::length));
     }
 }
