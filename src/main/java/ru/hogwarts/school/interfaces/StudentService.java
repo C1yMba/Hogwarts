@@ -32,4 +32,8 @@ public interface StudentService {
     Collection<Student> findLastFiveStudents();
 
     Collection<String> findStudentNamesStartsWithA();
+
+    void findStudentNames();
+
+    void findStudentNamesSync();
 }
